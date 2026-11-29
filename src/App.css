@@ -567,3 +567,16 @@ html[data-theme="dark"] .login-notice a {
     padding: 22px;
   }
 }
+
+/* Authenticated Comment Username */
+
+.comment-form input[readonly] {
+  background-color: #edf2ff;
+  color: #555;
+  cursor: default;
+}
+
+html[data-theme="dark"] .comment-form input[readonly] {
+  background-color: #374151;
+  color: #e5e7eb;
+}

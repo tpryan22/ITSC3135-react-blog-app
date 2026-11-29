@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 function CommentForm({ onAddComment }) {
-  const [name, setName] = useState("");
+  const { user } = useContext(AuthContext);
+
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -11,8 +13,8 @@ function CommentForm({ onAddComment }) {
     event.preventDefault();
 
     // Validate the form inputs
-    if (!name.trim() || !comment.trim()) {
-      setError("Please enter your name and comment.");
+    if (!user || !comment.trim()) {
+      setError("Please log in and enter a comment.");
       setSuccess("");
       return;
     }
@@ -23,12 +25,11 @@ function CommentForm({ onAddComment }) {
 
     try {
       await onAddComment({
-        name: name.trim(),
+        name: user.username,
         text: comment.trim()
       });
 
-      // Clear the form after successful submission
-      setName("");
+      // Clear the comment after successful submission
       setComment("");
       setSuccess("Comment posted successfully!");
     } catch (error) {
@@ -42,16 +43,16 @@ function CommentForm({ onAddComment }) {
   return (
     <form className="comment-form" onSubmit={handleSubmit}>
       <label htmlFor="comment-name">Name:</label>
+
       <input
         type="text"
         id="comment-name"
-        placeholder="Enter your name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        required
+        value={user?.username || ""}
+        readOnly
       />
 
       <label htmlFor="comment-text">Comment:</label>
+
       <textarea
         id="comment-text"
         placeholder="Write your comment..."
