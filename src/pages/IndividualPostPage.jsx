@@ -127,7 +127,7 @@ function IndividualPostPage() {
     return (
       <div>
         <p className="error-message">{error}</p>
-        <Link to="/">Back to Blog Posts</Link>
+        <Link to="/posts">Back to Blog Posts</Link>
       </div>
     );
   }
@@ -138,7 +138,7 @@ function IndividualPostPage() {
 
   return (
     <article className="blog-card">
-      <Link to="/">← Back to All Posts</Link>
+      <Link to="/posts">← Back to All Posts</Link>
 
       <h2>{post.title}</h2>
 
